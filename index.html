@@ -20,30 +20,19 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    /* Ezt csak akkor kapcsold be, ha sötét hátterű OBS jelenetre teszed: */
-    /* mix-blend-mode: lighten; */
   }
   .digit {
-    width: 120px;
     height: 190px;
-    overflow: hidden;
-    position: relative;
-    border-radius: 10px;
-  }
-  .digit img {
-    position: absolute;
-    /* A 16:9 kép miatt fixen felnagyítjuk, hogy 1 számjegy töltse ki a dobozt */
-    width: 1080%;
-    height: auto;
-    top: 50%;
-    transform: translateY(-50%);
-    left: 0%;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.7));
   }
   .colon {
     display: flex;
     flex-direction: column;
     gap: 32px;
-    padding: 0 8px;
+    padding: 0 10px;
   }
   .dot {
     width: 22px;
@@ -69,35 +58,15 @@
 <body>
 
 <div class="timer" id="timer">
-  <div class="digit"><img id="m1" src="szamok.jpg" alt=""></div>
-  <div class="digit"><img id="m2" src="szamok.jpg" alt=""></div>
+  <img class="digit" id="m1" src="0.png" alt="">
+  <img class="digit" id="m2" src="5.png" alt="">
   <div class="colon"><div class="dot"></div><div class="dot"></div></div>
-  <div class="digit"><img id="s1" src="szamok.jpg" alt=""></div>
-  <div class="digit"><img id="s2" src="szamok.jpg" alt=""></div>
+  <img class="digit" id="s1" src="0.png" alt="">
+  <img class="digit" id="s2" src="0.png" alt="">
 </div>
 <div id="done">KEZDÜNK!</div>
 
 <script>
-// A képen a sorrend: 1, 2, 3, 4, 5, 6, 7, 8, 9, 0
-// Az értékek azt adják meg, mennyire tolja balra a képet (%-ban).
-// Ha egy szám kicsit balra vagy jobbra áll, itt tudod 1-2 számmal eltolni.
-const pos = {
-  "1": -25,
-  "2": -125,
-  "3": -228,
-  "4": -332,
-  "5": -436,
-  "6": -540,
-  "7": -644,
-  "8": -748,
-  "9": -852,
-  "0": -955
-};
-
-function setDigit(imgEl, digit) {
-  imgEl.style.left = pos[digit] + "%";
-}
-
 let time = 300; // 5 perc = 300 másodperc
 const m1 = document.getElementById("m1");
 const m2 = document.getElementById("m2");
@@ -113,10 +82,10 @@ function update() {
   }
   const mins = String(Math.floor(time / 60)).padStart(2, "0");
   const secs = String(time % 60).padStart(2, "0");
-  setDigit(m1, mins[0]);
-  setDigit(m2, mins[1]);
-  setDigit(s1, secs[0]);
-  setDigit(s2, secs[1]);
+  m1.src = mins[0] + ".png";
+  m2.src = mins[1] + ".png";
+  s1.src = secs[0] + ".png";
+  s2.src = secs[1] + ".png";
   time--;
 }
 
